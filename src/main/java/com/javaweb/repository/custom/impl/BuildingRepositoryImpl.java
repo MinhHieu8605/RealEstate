@@ -27,6 +27,7 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
         if (staffId != null) {
             sql.append(" INNER JOIN assignmentbuilding ON b.id = assignmentbuilding.buildingid ");
         }
+//        sql.append(" INNER JOIN buildingimage ON b.id = buildingimage.building_id ");
     }
 
     public static void queryNormal(BuildingSearchBuilder buildingSearchBuilder, StringBuilder where) {
@@ -49,7 +50,6 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
                 }
             }
         } catch (Exception e) {
-            // TODO: handle exception
             e.printStackTrace();
         }
     }
@@ -57,17 +57,17 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
     public static void querySpecial(BuildingSearchBuilder buildingSearchBuilder, StringBuilder where) {
         Long staffId = buildingSearchBuilder.getStaffId();
         if (staffId != null) {
-            where.append(" AND assignmentbuilding.staffid = " + staffId);
+            where.append(" AND assignmentbuilding.staffid = ").append(staffId);
         }
         Long rentAreaFrom = buildingSearchBuilder.getAreaFrom();
         Long rentAreaTo = buildingSearchBuilder.getAreaTo();
         if (rentAreaFrom != null || rentAreaTo != null) {
             where.append(" AND EXISTS (SELECT * FROM rentarea WHERE b.id = rentarea.buildingid");   // thay thế cho join
             if (rentAreaFrom != null) {
-                where.append(" AND rentarea.value >= " + rentAreaFrom);
+                where.append(" AND rentarea.value >= ").append(rentAreaFrom);
             }
             if (rentAreaTo != null) {
-                where.append(" AND rentarea.value <= " + rentAreaTo);
+                where.append(" AND rentarea.value <= ").append(rentAreaTo);
             }
             where.append(" ) ");
         }
@@ -78,16 +78,16 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
                 where.append(" AND b.rentprice >= " + rentPriceFrom);
             }
             if (rentPriceTo != null) {
-                where.append(" AND b.rentprice <= " + rentPriceTo);
+                where.append(" AND b.rentprice <= ").append(rentPriceTo);
             }
         }
 
         //java8
         List<String> typeCode = buildingSearchBuilder.getTypeCode();
-        if (typeCode != null && typeCode.size() != 0) {
+        if (typeCode != null && !typeCode.isEmpty()) {
             where.append(" AND (");
             String sql = typeCode.stream().map(it -> "b.type LIKE " + "'%" + it + "%' ").collect(Collectors.joining(" OR "));
-            where.append(sql + " ) ");
+            where.append(sql).append(" ) ");
         }
 
     }
@@ -102,15 +102,14 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
 
     @Override
     public List<BuildingEntity> findAll(BuildingSearchBuilder buildingSearchBuilder) {             // thao tác với csdl
-        StringBuilder sql = new StringBuilder("Select * from building b "
-        );
+        StringBuilder sql = new StringBuilder("Select * from building b ");
 
         StringBuilder where = new StringBuilder(" WHERE 1 = 1 ");
 
         joinTable(buildingSearchBuilder, sql);
         queryNormal(buildingSearchBuilder, where);
         querySpecial(buildingSearchBuilder, where);
-        where.append(" GROUP BY b.id");           // tránh bị trùng lặp
+//        where.append(" GROUP BY b.id");           // tránh bị trùng lặp
         sql.append(where);
 
         Query query = entityManager.createNativeQuery(sql.toString(), BuildingEntity.class);
@@ -119,15 +118,14 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
 
     @Override
     public Page<BuildingEntity> findAll(BuildingSearchBuilder buildingSearchBuilder, Pageable pageable) {             // thao tác với csdl
-        StringBuilder sql = new StringBuilder("Select * from building b "
-        );
+        StringBuilder sql = new StringBuilder("Select * from building b ");
 
         StringBuilder where = new StringBuilder(" WHERE 1 = 1 ");
 
         joinTable(buildingSearchBuilder, sql);
         queryNormal(buildingSearchBuilder, where);
         querySpecial(buildingSearchBuilder, where);
-        where.append(" GROUP BY b.id");           // tránh bị trùng lặp
+//        where.append(" GROUP BY b.id");           // tránh bị trùng lặp
         sql.append(where);
 
         Query query = entityManager.createNativeQuery(sql.toString(), BuildingEntity.class);

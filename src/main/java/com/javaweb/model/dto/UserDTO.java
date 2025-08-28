@@ -26,4 +26,5 @@ public class UserDTO extends AbstractDTO {
     private String roleCode;
     private Map<String,String> roleDTOs = new HashMap<>();
 
+
 }

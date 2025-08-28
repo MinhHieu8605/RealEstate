@@ -3,9 +3,9 @@ package com.javaweb.model.dto;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.Positive;
 import java.util.List;
 
@@ -13,7 +13,6 @@ import java.util.List;
 @Setter
 public class BuildingDTO extends AbstractDTO{
     @NotBlank(message = "name is mandatory")
-//    @NotEmpty(message = "Not null")
     private String name;
 
     @Positive
@@ -56,4 +55,5 @@ public class BuildingDTO extends AbstractDTO{
     private String payment;
     private String rentTime;
     private String decorationTime;
+    private MultipartFile avatar;
 }

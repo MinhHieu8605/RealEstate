@@ -22,5 +22,5 @@ public class SystemConstant {
 
     public static final int ACTIVE = 1;
     public static final int STATUS = 1;
-    public static final String STAFF = "staff";
+    public static final String STAFF = "STAFF";
 }

@@ -208,22 +208,6 @@
                                 </thead>
 
                                 <tbody>
-                                <%--                    <tr>--%>
-                                <%--                      <td class="center">--%>
-                                <%--                        <input type="checkbox" id="checkbox_1" value="1">--%>
-                                <%--                      </td>--%>
-
-                                <%--                      <td class="center">Nguyen Van B</td>--%>
-
-                                <%--                    </tr>--%>
-
-                                <%--                    <tr>--%>
-                                <%--                      <td class="center">--%>
-                                <%--                        <input type="checkbox" id="checkbox_2" value="2">--%>
-                                <%--                      </td>--%>
-
-                                <%--                      <td class="center">Nguyen Van C</td>--%>
-                                <%--                    </tr>--%>
                                 </tbody>
                             </table>
                         </div><!-- /.span -->

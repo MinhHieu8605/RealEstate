@@ -10,12 +10,14 @@ import com.javaweb.model.response.ResponseDTO;
 import com.javaweb.repository.CustomerRepository;
 import com.javaweb.repository.TransactionRepository;
 import com.javaweb.service.TransactionService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@Slf4j
 public class TransactionServiceImpl implements TransactionService {
     @Autowired
     private TransactionRepository transactionRepository;
@@ -53,5 +55,18 @@ public class TransactionServiceImpl implements TransactionService {
         ResponseDTO responseDTO = new ResponseDTO();
         responseDTO.setData(transactionEntity.getNote());
         return responseDTO;
+    }
+
+    @Override
+    public TransactionDTO deleteTransaction(Long transactionId) {
+        TransactionEntity transactionEntity = transactionRepository.findById(transactionId)
+                .orElseThrow(() -> new ResourceNotFoundException("Transaction not found with id " + transactionId));
+        try {
+            transactionRepository.deleteById(transactionId);
+        } catch (Exception e) {
+            log.error("Lỗi khi xóa giao dịch: ", e);
+            throw new RuntimeException("Không thể xóa giao dịch");
+        }
+        return transactionConverter.toTransactionDTO(transactionEntity);
     }
 }

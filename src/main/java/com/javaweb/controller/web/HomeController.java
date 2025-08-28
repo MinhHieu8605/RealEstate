@@ -2,6 +2,8 @@ package com.javaweb.controller.web;
 
 import com.javaweb.model.dto.BuildingDTO;
 import com.javaweb.model.dto.CustomerDTO;
+import com.javaweb.model.dto.RegisterDTO;
+import com.javaweb.model.dto.UserDTO;
 import com.javaweb.model.request.BuildingSearchRequest;
 import com.javaweb.utils.DistrictCode;
 import org.springframework.security.core.Authentication;
@@ -56,6 +58,13 @@ public class HomeController {
 		ModelAndView mav = new ModelAndView("login");
 		return mav;
 	}
+
+    @RequestMapping(value = "/register", method = RequestMethod.GET)
+    public ModelAndView register(@ModelAttribute RegisterDTO registerDTO, HttpServletRequest request) {
+        ModelAndView mav = new ModelAndView("/register");
+        mav.addObject("modelRegister", registerDTO);
+        return mav;
+    }
 
 	@RequestMapping(value = "/access-denied", method = RequestMethod.GET)
 	public ModelAndView accessDenied() {

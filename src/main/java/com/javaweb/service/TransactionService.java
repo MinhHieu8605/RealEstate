@@ -10,4 +10,5 @@ public interface TransactionService{
     List<TransactionEntity> findByCodeAndCustomerId(String code, Long customerId);
     TransactionDTO addOrUpdateTransaction(TransactionDTO transactionDTO);
     ResponseDTO loadTransactionDetails(Long id);
+    TransactionDTO deleteTransaction(Long transactionId);
 }

@@ -1,9 +1,11 @@
 package com.javaweb.service.impl;
 
 import com.javaweb.constant.SystemConstant;
+import com.javaweb.converter.RegisterConverter;
 import com.javaweb.converter.UserConverter;
 import com.javaweb.exception.ResourceNotFoundException;
 import com.javaweb.model.dto.PasswordDTO;
+import com.javaweb.model.dto.RegisterDTO;
 import com.javaweb.model.dto.UserDTO;
 import com.javaweb.entity.RoleEntity;
 import com.javaweb.entity.UserEntity;
@@ -41,6 +43,8 @@ public class UserService implements IUserService {
     @Autowired
     private UserConverter userConverter;
 
+    @Autowired
+    private RegisterConverter registerConverter;
 
 
     @Override
@@ -196,5 +200,16 @@ public class UserService implements IUserService {
             userEntity.setStatus(0);
             userRepository.save(userEntity);
         }
+    }
+
+    @Override
+    public RegisterDTO register(RegisterDTO registerDTO) {
+        RoleEntity role = roleRepository.findOneByCode("USER");
+        UserEntity userEntity = registerConverter.convertToEntity(registerDTO);
+        userEntity.setPassword(passwordEncoder.encode(registerDTO.getPassword()));
+        userEntity.setRoles(Stream.of(role).collect(Collectors.toList()));
+        userEntity.setStatus(SystemConstant.STATUS);
+        userRepository.save(userEntity);
+        return registerDTO;
     }
 }

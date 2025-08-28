@@ -10,6 +10,7 @@ import com.javaweb.entity.UserEntity;
 import com.javaweb.exception.ResourceNotFoundException;
 import com.javaweb.model.dto.AssignmentBuildingDTO;
 import com.javaweb.model.dto.BuildingDTO;
+import com.javaweb.model.dto.BuildingImageDTO;
 import com.javaweb.model.request.BuildingSearchRequest;
 import com.javaweb.model.response.BuildingSearchResponse;
 import com.javaweb.model.response.ResponseDTO;
@@ -24,10 +25,15 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -98,6 +104,64 @@ public class BuildingServiceImpl implements BuildingService {
     }
 
     @Override
+    public BuildingDTO addOrUpdateBuilding2(BuildingDTO buildingDTO, MultipartFile avatar) {
+        BuildingEntity buildingEntity = buildingDTOConverter.toBuildingEntity(buildingDTO);
+
+        try {
+            // Nếu có file ảnh thì xử lý
+            if (avatar != null && !avatar.isEmpty()) {
+
+                // Kiểm tra kích thước file (max 10MB)
+                if (avatar.getSize() > 10 * 1024 * 1024) {
+                    throw new RuntimeException("File is too large! Maximum size is 10MB");
+                }
+
+                // Kiểm tra định dạng file (phải là ảnh)
+                String contentType = avatar.getContentType();
+                if (contentType == null || !contentType.startsWith("image/")) {
+                    throw new RuntimeException("File must be an image");
+                }
+
+                // Lưu file vào thư mục uploads
+                String fileName = storeFile(avatar);
+                buildingEntity.setAvatar("/images/" + fileName);
+            }
+
+            // Lưu vào DB
+            BuildingEntity savedBuilding = buildingRepository.save(buildingEntity);
+            return buildingDTOConverter.toBuildingDTO(savedBuilding);
+
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to save avatar: " + e.getMessage());
+        }
+    }
+
+    private String storeFile(MultipartFile file) throws IOException {
+        if (!isImageFile(file) || file.getOriginalFilename() == null) {
+            throw new IOException("Invalid image format");
+        }
+
+        String fileName = StringUtils.cleanPath(Objects.requireNonNull(file.getOriginalFilename()));
+        String uniqueFilename = UUID.randomUUID().toString() + "_" + fileName;
+
+        Path uploadDir = Paths.get("resources/static/img");
+        if (!Files.exists(uploadDir)) {
+            Files.createDirectories(uploadDir);
+        }
+
+        Path destination = uploadDir.resolve(uniqueFilename);
+        Files.copy(file.getInputStream(), destination, StandardCopyOption.REPLACE_EXISTING);
+        return uniqueFilename;
+    }
+
+    private boolean isImageFile(MultipartFile file) {
+        String contentType = file.getContentType();
+        return contentType != null && contentType.startsWith("image/");
+    }
+
+
+
+    @Override
     public BuildingDTO findById(Long id){
         BuildingEntity buildingEntity = buildingRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Building not found with id: " + id));
@@ -130,4 +194,22 @@ public class BuildingServiceImpl implements BuildingService {
         buildingRepository.save(buildingEntity);
         return assignmentBuildingDTO;
     }
+
+//    @Override
+//    public BuildingEntity getBuildingById(Long id) {
+//        return buildingRepository.findById(id)
+//                .orElseThrow(() -> new ResourceNotFoundException("Building not found with id: " + id));
+//    }
+
+//    @Override
+//    public BuildingImage addBuildingImage(Long buildingId, BuildingImageDTO buildingImageDTO) {
+//        BuildingEntity existingBuilding = buildingRepository.findById(buildingId)
+//                .orElseThrow(()-> new ResourceNotFoundException("Building not found with id: " + buildingId));
+//        BuildingImage newBuildingImage = BuildingImage.builder()
+//                .buildingEntity(existingBuilding)
+//                .imageUrl(buildingImageDTO.getImageUrl())
+//                .build();
+//        return buildingImageRepository.save(newBuildingImage);
+//    }
+
 }

@@ -14,4 +14,8 @@ public class TransactionConverter {
     public TransactionEntity toTransactionEntity(TransactionDTO transactionDTO) {
         return modelMapper.map(transactionDTO, TransactionEntity.class);
     }
+
+    public TransactionDTO toTransactionDTO(TransactionEntity transactionEntity) {
+        return modelMapper.map(transactionEntity, TransactionDTO.class);
+    }
 }

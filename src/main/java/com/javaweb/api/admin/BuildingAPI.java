@@ -3,7 +3,6 @@ package com.javaweb.api.admin;
 import com.javaweb.model.dto.AssignmentBuildingDTO;
 import com.javaweb.model.dto.BuildingDTO;
 import com.javaweb.model.request.BuildingSearchRequest;
-import com.javaweb.model.response.ApiResponse;
 import com.javaweb.model.response.BuildingSearchResponse;
 import com.javaweb.model.response.ResponseDTO;
 import com.javaweb.service.BuildingService;
@@ -12,8 +11,10 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 import java.util.List;
@@ -33,10 +34,17 @@ public class BuildingAPI {
         return result.getContent();
     }
 
+//    @Operation(summary = "Add and update building")
+//    @PostMapping
+//    public ResponseEntity<BuildingDTO> addOrUpdateBuilding(@Valid @RequestBody BuildingDTO buildingDTO) {
+//        return ResponseEntity.ok(buildingService.addOrUpdateBuilding(buildingDTO, buildingImage));
+//    }
+
     @Operation(summary = "Add and update building")
-    @PostMapping
-    public ResponseEntity<BuildingDTO> addOrUpdateBuilding(@Valid @RequestBody BuildingDTO buildingDTO) {
-        return ResponseEntity.ok(buildingService.addOrUpdateBuilding(buildingDTO));
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<BuildingDTO> addOrUpdateBuilding(@ModelAttribute @Valid BuildingDTO buildingDTO,
+                                                           @RequestParam(value = "avatar", required = false) MultipartFile avatar) {
+        return ResponseEntity.ok(buildingService.addOrUpdateBuilding2(buildingDTO, avatar));
     }
 
 
@@ -61,5 +69,4 @@ public class BuildingAPI {
         responseDTO.setMessage("Successfully added assignment building");
         return ResponseEntity.ok(responseDTO);
     }
-
 }

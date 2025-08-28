@@ -49,28 +49,18 @@ public class BuildingEntity extends BaseEntity {
     @Column(name="managerphone")
     private String managerphone;
 
+    @Column(name = "avatar")
+    private String avatar;
+
     @OneToMany(mappedBy = "building", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = true)
     private List<RentAreaEntity> rentArea = new ArrayList<>();
 
-    public List<RentAreaEntity> getRentArea() {
-        return rentArea;
-    }
-
-    public void setRentArea(List<RentAreaEntity> rentArea) {
-        this.rentArea = rentArea;
-    }
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name="assignmentbuilding",
             joinColumns = @JoinColumn(name="buildingid", nullable = false),
             inverseJoinColumns = @JoinColumn(name="staffid", nullable = false))
     private List<UserEntity> userEntities = new ArrayList<>();
 
-    public List<UserEntity> getUserEntities() {
-        return userEntities;
-    }
 
-    public void setUserEntities(List<UserEntity> userEntities) {
-        this.userEntities = userEntities;
-    }
 
 }

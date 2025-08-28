@@ -134,6 +134,11 @@
                                                 <i class="ace-icon fa fa-pencil bigger-120"></i>
                                             </button>
                                         </div>
+                                        <security:authorize access="hasRole('MANAGER')">
+                                            <button class="btn btn-xs btn-danger" title="Xóa giao dịch" onclick="deleteTransaction(${CSKH.id})">
+                                              <i class="ace-icon fa fa-trash-o bigger-120"></i>
+                                            </button>
+                                        </security:authorize>
                                     </td>
                                 </tr>
                             </c:forEach>
@@ -179,6 +184,11 @@
                                                 <i class="ace-icon fa fa-pencil bigger-120"></i>
                                             </button>
                                         </div>
+                                        <security:authorize access="hasRole('MANAGER')">
+                                            <button class="btn btn-xs btn-danger" title="Xóa giao dịch" onclick="deleteTransaction(${DDX.id})">
+                                              <i class="ace-icon fa fa-trash-o bigger-120"></i>
+                                            </button>
+                                        </security:authorize>
                                     </td>
                                 </tr>
                             </c:forEach>
@@ -330,6 +340,20 @@
                     window.location.href="<c:url value="/admin/customer-edit?message=error"></c:url>"
                 }
             });
+        }
+
+        function deleteTransaction(transactionId){
+            $.ajax({
+              type: "DELETE",
+              url: "/api/customer/" + transactionId + "/transaction",
+              success: function(){
+                  window.location.href = "<c:url value="/admin/customer-list?message=success"></c:url>"
+              },
+              error: function(errorThrown){
+                  console.log("Error: " + errorThrown);
+                  console.log("failed");
+              }
+          });
         }
 
         function resetTransactionModal() {

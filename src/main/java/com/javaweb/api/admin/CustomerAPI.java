@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -65,7 +66,14 @@ public class CustomerAPI {
         return ResponseEntity.ok(transactionService.addOrUpdateTransaction(transactionDTO));
     }
 
-    @Operation(summary = "Lboad Transaction Details between staff and customer")
+    @Operation(summary = "Delete transaction between staff and customer")
+    @DeleteMapping("/{id}/transaction")
+    @Transactional
+    public ResponseEntity<TransactionDTO> deleteTransaction(@PathVariable Long id) {
+       return ResponseEntity.ok(transactionService.deleteTransaction(id));
+    }
+
+    @Operation(summary = "Load Transaction Details between staff and customer")
     @GetMapping("{id}/transactionDetail")
     public ResponseDTO loadTransactionDetails(@PathVariable Long id) {
         ResponseDTO result = transactionService.loadTransactionDetails(id);

@@ -10,7 +10,6 @@ import com.javaweb.security.utils.SecurityUtils;
 import com.javaweb.service.BuildingService;
 import com.javaweb.service.IUserService;
 import com.javaweb.utils.DisplayTagUtils;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -45,6 +44,7 @@ public class BuildingController {
         buildingSearchRequest.setTotalItems(buildingService.findAll(buildingSearchRequest).size());
         return mav;
     }
+
 
     @RequestMapping(value="/admin/building-edit", method = RequestMethod.GET)
     public ModelAndView buildingEdit(@ModelAttribute BuildingDTO buildingDTO, HttpServletRequest request) {          // ở controller nếu dùng modelAndView thì http method bắt buộc là get

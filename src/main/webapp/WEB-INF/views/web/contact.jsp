@@ -246,11 +246,11 @@
         });
         if((!data['customerPhone'] || data['customerPhone'].trim() === "")){
                 alert("Vui lòng nhập số điện thoại");
-            }else if(!data['name'] || data['name'].trim() === ""){
-                alert("Vui lòng nhập tên khách hàng")
-            }else{
-                addContact(data);
-            }
+        }else if(!data['name'] || data['name'].trim() === ""){
+            alert("Vui lòng nhập tên khách hàng")
+        }else{
+            addContact(data);
+        }
     });
 
     function addContact(data){

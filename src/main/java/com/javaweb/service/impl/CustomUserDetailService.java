@@ -1,5 +1,6 @@
 package com.javaweb.service.impl;
 
+import com.javaweb.constant.SystemConstant;
 import com.javaweb.model.dto.MyUserDetail;
 import com.javaweb.model.dto.RoleDTO;
 import com.javaweb.model.dto.UserDTO;
@@ -24,13 +25,13 @@ public class CustomUserDetailService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String name) throws UsernameNotFoundException {
-        UserDTO userDTO = userService.findOneByUserNameAndStatus(name, 1);
+        UserDTO userDTO = userService.findOneByUserNameAndStatus(name, SystemConstant.STATUS);
         if(userDTO == null){
             throw new UsernameNotFoundException("Username not found");
         }
         List<GrantedAuthority> authorities = new ArrayList<>();
         for(RoleDTO role: userDTO.getRoles()){
-            authorities.add(new SimpleGrantedAuthority("ROLE_"+role.getCode()));
+            authorities.add(new SimpleGrantedAuthority("ROLE_" + role.getCode()));
         }
         MyUserDetail myUserDetail = new MyUserDetail(name,userDTO.getPassword(),true,true,true,true,authorities);
         BeanUtils.copyProperties(userDTO, myUserDetail);

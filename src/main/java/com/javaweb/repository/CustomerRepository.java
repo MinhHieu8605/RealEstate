@@ -9,5 +9,4 @@ import java.util.List;
 
 public interface CustomerRepository extends JpaRepository<CustomerEntity, Long> {
     void deleteByIdIn(List<Long> ids);
-//    int countTotalItem(CustomerSearchResponse customerSearchResponse);
 }
